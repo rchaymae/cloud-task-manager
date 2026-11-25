@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: cloud-task-manager
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/taskmanager}
+    username: ${DB_USER:taskmanager}
+    password: ${DB_PASSWORD:taskmanager}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      repositories:
+        enabled: false
+
+  cache:
+    type: redis
+
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:us-east-1}
+      credentials:
+        access-key: ${AWS_ACCESS_KEY_ID:test}
+        secret-key: ${AWS_SECRET_ACCESS_KEY:test}
+      # Points to LocalStack locally. Remove this line to use real AWS.
+      endpoint: ${AWS_ENDPOINT:http://localhost:4566}
+
+app:
+  jwt:
+    # Must be at least 32 characters. Override with JWT_SECRET in any real environment.
+    secret: ${JWT_SECRET:change-me-this-is-a-local-dev-secret-key-123456}
+    issuer: cloud-task-manager
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+  events:
+    # "sqs" = publish task events to AWS SQS, "direct" = handle them in-process (used in tests)
+    mode: ${EVENTS_MODE:sqs}
+    queue: ${EVENTS_QUEUE:task-events}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

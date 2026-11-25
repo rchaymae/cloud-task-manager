@@ -1,0 +1,16 @@
+spring:
+  cache:
+    type: simple
+  cloud:
+    aws:
+      sqs:
+        enabled: false
+
+app:
+  events:
+    mode: direct
+
+management:
+  health:
+    redis:
+      enabled: false
