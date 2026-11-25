@@ -1,0 +1,37 @@
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background: #f4f5f9;
+  color: #1f2333;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.muted {
+  color: #6b7086;
+}
+
+/* The drag preview is attached to <body>, so it needs a global style */
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+
+.error-text {
+  color: #c62828;
+  margin: 8px 0;
+}

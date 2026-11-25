@@ -1,0 +1,116 @@
+@if (project(); as p) {
+  <div class="page">
+    <a routerLink="/projects" class="back"><mat-icon inline>arrow_back</mat-icon> All projects</a>
+
+    <div class="heading">
+      <div>
+        <h1>{{ p.name }}</h1>
+        @if (p.description) {
+          <p class="muted">{{ p.description }}</p>
+        }
+      </div>
+      @if (isOwner()) {
+        <button mat-icon-button [matMenuTriggerFor]="projectMenu" aria-label="Project options">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #projectMenu="matMenu">
+          <button mat-menu-item (click)="deleteProject()">
+            <mat-icon color="warn">delete</mat-icon> Delete project
+          </button>
+        </mat-menu>
+      }
+    </div>
+
+    <!-- Stats (served from the Redis cache) -->
+    @if (stats(); as s) {
+      <div class="stats">
+        <div class="stat"><span class="value">{{ s.total }}</span><span class="label">Total</span></div>
+        <div class="stat"><span class="value">{{ s.todo }}</span><span class="label">To do</span></div>
+        <div class="stat"><span class="value">{{ s.inProgress }}</span><span class="label">In progress</span></div>
+        <div class="stat"><span class="value">{{ s.done }}</span><span class="label">Done</span></div>
+        <div class="stat progress">
+          <span class="label">{{ progress() }}% complete</span>
+          <mat-progress-bar mode="determinate" [value]="progress()" />
+        </div>
+      </div>
+    }
+
+    <!-- Members -->
+    <section class="members">
+      <mat-chip-set aria-label="Project members">
+        <mat-chip highlighted>
+          <mat-icon matChipAvatar>star</mat-icon>
+          {{ p.owner.fullName }}
+        </mat-chip>
+        @for (m of p.members; track m.id) {
+          <mat-chip [removable]="isOwner()" (removed)="removeMember(m.id)">
+            {{ m.fullName }}
+            @if (isOwner()) {
+              <button matChipRemove [attr.aria-label]="'Remove ' + m.fullName">
+                <mat-icon>cancel</mat-icon>
+              </button>
+            }
+          </mat-chip>
+        }
+      </mat-chip-set>
+
+      @if (isOwner()) {
+        <form class="add-member" (ngSubmit)="addMember()">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Invite by email</mat-label>
+            <input matInput type="email" name="memberEmail"
+                   [ngModel]="memberEmail()" (ngModelChange)="memberEmail.set($event)" />
+          </mat-form-field>
+          <button mat-stroked-button color="primary" type="submit" [disabled]="!memberEmail()">
+            <mat-icon>person_add</mat-icon> Add
+          </button>
+        </form>
+      }
+    </section>
+
+    <!-- Kanban board -->
+    <div class="board" cdkDropListGroup>
+      @for (col of columns; track col.status) {
+        <section class="column">
+          <header class="column-header">
+            <mat-icon>{{ col.icon }}</mat-icon>
+            <span>{{ col.title }}</span>
+            <span class="count">{{ tasksIn(col.status).length }}</span>
+            <span class="spacer"></span>
+            <button mat-icon-button (click)="openCreate(col.status)" [attr.aria-label]="'Add task to ' + col.title">
+              <mat-icon>add</mat-icon>
+            </button>
+          </header>
+
+          <div class="task-list" cdkDropList [cdkDropListData]="col.status" (cdkDropListDropped)="drop($event)">
+            @for (t of tasksIn(col.status); track t.id) {
+              <article class="task" cdkDrag [cdkDragData]="t" (dblclick)="openEdit(t)">
+                <div class="task-top">
+                  <span [class]="'priority ' + t.priority.toLowerCase()">{{ t.priority }}</span>
+                  <button mat-icon-button class="task-menu" [matMenuTriggerFor]="taskMenu" aria-label="Task options">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
+                  <mat-menu #taskMenu="matMenu">
+                    <button mat-menu-item (click)="openEdit(t)"><mat-icon>edit</mat-icon> Edit</button>
+                    <button mat-menu-item (click)="remove(t)"><mat-icon>delete</mat-icon> Delete</button>
+                  </mat-menu>
+                </div>
+                <h3>{{ t.title }}</h3>
+                @if (t.description) {
+                  <p class="task-desc">{{ t.description }}</p>
+                }
+                @if (t.dueDate) {
+                  <div class="due" [class.overdue]="isOverdue(t)">
+                    <mat-icon inline>event</mat-icon> {{ t.dueDate | date: 'MMM d' }}
+                  </div>
+                }
+              </article>
+            } @empty {
+              <div class="empty-col">Drop tasks here</div>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+}
