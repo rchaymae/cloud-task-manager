@@ -49,6 +49,7 @@ public class TaskService {
     public TaskResponse update(User user, Long taskId, TaskRequest request) {
         Task task = requireTask(user, taskId);
         apply(task, request);
+        taskRepository.flush(); // so the response carries the new updatedAt
         statsService.evict(task.getProject().getId());
         raise(ActivityType.TASK_UPDATED, task, user, null);
         return TaskResponse.from(task);
@@ -59,6 +60,7 @@ public class TaskService {
         Task task = requireTask(user, taskId);
         if (task.getStatus() != status) {
             task.setStatus(status);
+            taskRepository.flush(); // so the response carries the new updatedAt
             statsService.evict(task.getProject().getId());
             raise(ActivityType.TASK_STATUS_CHANGED, task, user, label(status));
         }
