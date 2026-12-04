@@ -1,3 +1,19 @@
+@use '@angular/material' as mat;
+
+// App colors: pink as the main color, blue-grey as the accent
+$primary: mat.define-palette(mat.$pink-palette, 600);
+$accent: mat.define-palette(mat.$blue-grey-palette, 500);
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme((
+  color: (primary: $primary, accent: $accent, warn: $warn),
+  typography: mat.define-typography-config(),
+  density: 0,
+));
+
+@include mat.core();
+@include mat.all-component-themes($theme);
+
 html,
 body {
   height: 100%;
