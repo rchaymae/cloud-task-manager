@@ -4,12 +4,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth.service';
+import { ChatWidgetComponent } from './shared/chat-widget.component';
 import { NotificationsMenuComponent } from './shared/notifications-menu.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, MatToolbarModule, MatButtonModule, MatIconModule, NotificationsMenuComponent],
+  imports: [RouterOutlet, RouterLink, MatToolbarModule, MatButtonModule, MatIconModule, NotificationsMenuComponent, ChatWidgetComponent],
   template: `
     <mat-toolbar color="primary" class="toolbar">
       <a routerLink="/projects" class="brand">
@@ -28,6 +29,9 @@ import { NotificationsMenuComponent } from './shared/notifications-menu.componen
     <main>
       <router-outlet />
     </main>
+    @if (auth.isLoggedIn()) {
+      <app-chat-widget />
+    }
   `,
   styles: `
     .toolbar { position: sticky; top: 0; z-index: 10; }

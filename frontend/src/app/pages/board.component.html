@@ -71,7 +71,7 @@
     <!-- Kanban board -->
     <div class="board" cdkDropListGroup>
       @for (col of columns; track col.status) {
-        <section class="column">
+        <section class="column" [class.done-column]="col.status === 'DONE'">
           <header class="column-header">
             <mat-icon>{{ col.icon }}</mat-icon>
             <span>{{ col.title }}</span>
@@ -84,7 +84,7 @@
 
           <div class="task-list" cdkDropList [cdkDropListData]="col.status" (cdkDropListDropped)="drop($event)">
             @for (t of tasksIn(col.status); track t.id) {
-              <article class="task" cdkDrag [cdkDragData]="t" (dblclick)="openEdit(t)">
+              <article class="task" [class.done]="t.status === 'DONE'" cdkDrag [cdkDragData]="t" (dblclick)="openEdit(t)">
                 <div class="task-top">
                   <span [class]="'priority ' + t.priority.toLowerCase()">{{ t.priority }}</span>
                   <button mat-icon-button class="task-menu" [matMenuTriggerFor]="taskMenu" aria-label="Task options">

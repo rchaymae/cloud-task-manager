@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
-import { AppNotification, Project, ProjectStats, Task, TaskRequest, TaskStatus } from './models';
+import { AppNotification, ChatReply, ChatTurn, Project, ProjectStats, Task, TaskRequest, TaskStatus } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -68,6 +68,11 @@ export class ApiService {
 
   markAllRead(): Observable<void> {
     return this.http.post<void>('/api/notifications/read-all', {});
+  }
+
+  // Chat assistant
+  chat(message: string, history: ChatTurn[]): Observable<ChatReply> {
+    return this.http.post<ChatReply>('/api/chat', { message, history });
   }
 }
 

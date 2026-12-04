@@ -1,5 +1,7 @@
 # Cloud Task Manager
 
+[![CI](https://github.com/rchaymae/cloud-task-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/rchaymae/cloud-task-manager/actions/workflows/ci.yml)
+
 A collaborative task management app: create projects, invite teammates, organize tasks on a Kanban board, and get notified when something changes.
 
 Built with **Spring Boot 3 (Java 21)**, **Angular 17**, **PostgreSQL**, **Redis** and **AWS SQS**, fully containerized with Docker Compose.
@@ -16,6 +18,7 @@ Built with **Spring Boot 3 (Java 21)**, **Angular 17**, **PostgreSQL**, **Redis*
 - **Live stats**: task counts and progress per project, **cached in Redis**
 - **Notifications**: every change publishes an event to **AWS SQS**; a consumer turns it into notifications for the other project members
 - **API docs**: Swagger UI generated from the code (springdoc-openapi)
+- **Chat assistant**: ask questions like *"How is my Website launch project going?"* or *"Which tasks are overdue?"*. Claude answers using read-only tools that only see the projects you have access to
 
 ## Architecture
 
@@ -64,6 +67,18 @@ docker compose up --build
 
 Create two accounts, add the second one as a member of a project, then move tasks around with the first account. The second account will see notifications in the bell menu.
 
+### Chat assistant (optional)
+
+The chat button (bottom right) needs an Anthropic API key. Create one in the [Claude Console](https://platform.claude.com/), then put it in a `.env` file next to `docker-compose.yml` (already ignored by git):
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+and restart with `docker compose up --build`. Without a key the app works normally and the chat says it is not configured. In development mode, export `ANTHROPIC_API_KEY` in the terminal where you run `mvn spring-boot:run`.
+
+How it works: `POST /api/chat` sends the question to Claude with three read-only tools (`list_projects`, `get_project_stats`, `search_tasks`). Each tool calls the normal services with the logged-in user, so the assistant can never see other people's projects. Each question costs a small amount of API usage.
+
 ### Development mode (hot reload)
 
 ```bash
@@ -89,6 +104,17 @@ mvn test           # needs Docker running (Testcontainers starts PostgreSQL)
 
 The integration tests cover authentication, access control (non-members can't see a project, only owners can delete), validation errors, stats, and the full notification flow.
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
+
+1. **Backend**: `mvn verify` on Java 21 (Testcontainers starts PostgreSQL on the runner)
+2. **Frontend**: `npm run build` on Node 20
+3. **Docker**: builds the backend and frontend images (not pushed anywhere)
+4. **Slack**: posts the result of each job to a Slack channel
+
+To get the Slack messages, create a Slack [incoming webhook](https://api.slack.com/messaging/webhooks) and save its URL as a repository secret named `SLACK_WEBHOOK_URL` (*Settings → Secrets and variables → Actions*). Without the secret the pipeline still runs and just skips the notification.
+
 ## API overview
 
 | Method | Endpoint | Description |
@@ -103,6 +129,7 @@ The integration tests cover authentication, access control (non-members can't se
 | PUT | `/api/tasks/{id}` | Update a task |
 | PATCH | `/api/tasks/{id}/status` | Move a task to another column |
 | GET | `/api/notifications` | My latest notifications |
+| POST | `/api/chat` | Ask the chat assistant about my projects |
 
 Full, interactive documentation is available in Swagger UI.
 
@@ -116,6 +143,7 @@ backend/src/main/java/com/chaymae/taskmanager
 ├── task/           tasks, stats (Redis cache)
 ├── event/          activity events, SQS publisher and listener
 ├── notification/   notifications API
+├── chat/           chat assistant (Claude + read-only tools)
 ├── config/         cache and OpenAPI config
 └── common/         error handling (RFC 7807 problem details)
 
@@ -129,7 +157,7 @@ frontend/src/app
 
 - [ ] Replace local JWT login with **AWS Cognito** (the API is already a standard OAuth2 resource server: only the `JwtDecoder` changes)
 - [ ] Deploy to AWS (ECS Fargate or EC2, RDS PostgreSQL, ElastiCache Redis, SQS)
-- [ ] CI pipeline (GitHub Actions: build, test, Docker image)
+- [x] CI pipeline (GitHub Actions: build, test, Docker image, Slack notifications)
 - [ ] Real-time updates with WebSockets
 
 ## Author

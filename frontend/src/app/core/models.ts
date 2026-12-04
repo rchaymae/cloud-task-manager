@@ -56,3 +56,12 @@ export interface AppNotification {
   read: boolean;
   createdAt: string;
 }
+
+export interface ChatTurn {
+  role: 'user' | 'assistant';
+  text: string;
+}
+
+export interface ChatReply {
+  reply: string;
+}
