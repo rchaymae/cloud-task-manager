@@ -40,6 +40,11 @@ python3 tools/make_music.py "calm ambient space music, soft synth pads, slow, 70
 ```
 
 The first run downloads the model (about 2 GB); later runs take about a minute on a normal computer.
+On your own computer, install its Python libraries once first:
+
+```bash
+pip install torch transformers sentencepiece protobuf soundfile numpy
+```
 
 ## Doing it yourself on your own computer
 
