@@ -18,6 +18,7 @@ Built with **Spring Boot 3 (Java 21)**, **Angular 17**, **PostgreSQL**, **Redis*
 - **Live stats**: task counts and progress per project, **cached in Redis**
 - **Notifications**: every change publishes an event to **AWS SQS**; a consumer turns it into notifications for the other project members
 - **API docs**: Swagger UI generated from the code (springdoc-openapi)
+- **Chat assistant**: ask questions like *"How is my Website launch project going?"* or *"Which tasks are overdue?"*. Claude answers using read-only tools that only see the projects you have access to
 
 ## Architecture
 
@@ -65,6 +66,18 @@ docker compose up --build
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 
 Create two accounts, add the second one as a member of a project, then move tasks around with the first account. The second account will see notifications in the bell menu.
+
+### Chat assistant (optional)
+
+The chat button (bottom right) needs an Anthropic API key. Create one in the [Claude Console](https://platform.claude.com/), then put it in a `.env` file next to `docker-compose.yml` (already ignored by git):
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+and restart with `docker compose up --build`. Without a key the app works normally and the chat says it is not configured. In development mode, export `ANTHROPIC_API_KEY` in the terminal where you run `mvn spring-boot:run`.
+
+How it works: `POST /api/chat` sends the question to Claude with three read-only tools (`list_projects`, `get_project_stats`, `search_tasks`). Each tool calls the normal services with the logged-in user, so the assistant can never see other people's projects. Each question costs a small amount of API usage.
 
 ### Development mode (hot reload)
 
@@ -116,6 +129,7 @@ To get the Slack messages, create a Slack [incoming webhook](https://api.slack.c
 | PUT | `/api/tasks/{id}` | Update a task |
 | PATCH | `/api/tasks/{id}/status` | Move a task to another column |
 | GET | `/api/notifications` | My latest notifications |
+| POST | `/api/chat` | Ask the chat assistant about my projects |
 
 Full, interactive documentation is available in Swagger UI.
 
@@ -129,6 +143,7 @@ backend/src/main/java/com/chaymae/taskmanager
 ├── task/           tasks, stats (Redis cache)
 ├── event/          activity events, SQS publisher and listener
 ├── notification/   notifications API
+├── chat/           chat assistant (Claude + read-only tools)
 ├── config/         cache and OpenAPI config
 └── common/         error handling (RFC 7807 problem details)
 
