@@ -1,5 +1,7 @@
 # Cloud Task Manager
 
+[![CI](https://github.com/rchaymae/cloud-task-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/rchaymae/cloud-task-manager/actions/workflows/ci.yml)
+
 A collaborative task management app: create projects, invite teammates, organize tasks on a Kanban board, and get notified when something changes.
 
 Built with **Spring Boot 3 (Java 21)**, **Angular 17**, **PostgreSQL**, **Redis** and **AWS SQS**, fully containerized with Docker Compose.
@@ -89,6 +91,17 @@ mvn test           # needs Docker running (Testcontainers starts PostgreSQL)
 
 The integration tests cover authentication, access control (non-members can't see a project, only owners can delete), validation errors, stats, and the full notification flow.
 
+## Continuous integration
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push and pull request:
+
+1. **Backend**: `mvn verify` on Java 21 (Testcontainers starts PostgreSQL on the runner)
+2. **Frontend**: `npm run build` on Node 20
+3. **Docker**: builds the backend and frontend images (not pushed anywhere)
+4. **Slack**: posts the result of each job to a Slack channel
+
+To get the Slack messages, create a Slack [incoming webhook](https://api.slack.com/messaging/webhooks) and save its URL as a repository secret named `SLACK_WEBHOOK_URL` (*Settings → Secrets and variables → Actions*). Without the secret the pipeline still runs and just skips the notification.
+
 ## API overview
 
 | Method | Endpoint | Description |
@@ -129,7 +142,7 @@ frontend/src/app
 
 - [ ] Replace local JWT login with **AWS Cognito** (the API is already a standard OAuth2 resource server: only the `JwtDecoder` changes)
 - [ ] Deploy to AWS (ECS Fargate or EC2, RDS PostgreSQL, ElastiCache Redis, SQS)
-- [ ] CI pipeline (GitHub Actions: build, test, Docker image)
+- [x] CI pipeline (GitHub Actions: build, test, Docker image, Slack notifications)
 - [ ] Real-time updates with WebSockets
 
 ## Author
