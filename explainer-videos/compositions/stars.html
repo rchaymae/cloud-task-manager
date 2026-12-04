@@ -1,0 +1,296 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #160f3a;
+    }
+    #st-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .st-label {
+      font-family: "Nunito", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      fill: #fff6e0;
+      letter-spacing: 0.02em;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="stars"
+    data-start="0"
+    data-duration="10"
+    data-width="1920"
+    data-height="1080"
+  >
+    <svg
+      id="st-svg"
+      class="clip"
+      data-start="0"
+      data-duration="10"
+      data-layout-allow-overflow
+      viewBox="0 0 1920 1080"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="st-sky-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--sky-top, #150e38)" />
+          <stop offset="0.55" stop-color="var(--sky-mid, #2e2170)" />
+          <stop offset="1" stop-color="var(--sky-low, #6a3c8c)" />
+        </linearGradient>
+        <radialGradient id="st-giant-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.55" stop-color="#ff7b54" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#ff7b54" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="st-sun-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.4" stop-color="#ffe066" stop-opacity="0.6" />
+          <stop offset="1" stop-color="#ffe066" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width="1920" height="1080" fill="url(#st-sky-grad)" />
+
+      <!-- Camera: everything inside moves together -->
+      <g id="st-cam">
+        <g id="st-stars"></g>
+
+        <!-- The giant star: starts as a speck, becomes a sun, then a giant -->
+        <g transform="translate(1400 380)">
+          <g id="st-giant" transform="scale(0.012)">
+            <circle id="st-giant-halo" r="600" fill="url(#st-giant-glow)" />
+            <circle r="380" fill="#f2603f" />
+            <circle cx="-30" cy="-30" r="330" fill="#ff8a4c" />
+            <circle cx="-70" cy="-80" r="210" fill="#ffab5e" />
+            <circle cx="-150" cy="-150" r="60" fill="#ffc97a" />
+          </g>
+        </g>
+
+        <!-- Our Sun, for scale -->
+        <g transform="translate(770 360)">
+          <g id="st-oursun" transform="scale(0)">
+            <circle r="95" fill="url(#st-sun-glow)" />
+            <circle r="34" fill="#ffd23f" />
+            <circle cx="-7" cy="-7" r="24" fill="#ffe680" />
+          </g>
+          <g id="st-oursun-label">
+            <line x1="0" y1="52" x2="0" y2="92" stroke="#fff6e0" stroke-width="4" stroke-linecap="round" />
+            <text class="st-label" x="0" y="134" text-anchor="middle">our Sun</text>
+          </g>
+        </g>
+
+        <!-- Back hills -->
+        <path
+          d="M0 860 Q 220 760 460 830 T 960 820 T 1460 800 T 1920 840 L1920 1080 L0 1080 Z"
+          fill="#3b2668"
+        />
+        <g fill="#2c1c55">
+          <path d="M150 830 l26 -90 l26 90 z" />
+          <path d="M205 836 l20 -66 l20 66 z" />
+          <path d="M1640 812 l30 -104 l30 104 z" />
+          <path d="M1705 820 l22 -74 l22 74 z" />
+          <path d="M1760 826 l17 -56 l17 56 z" />
+        </g>
+
+        <!-- Our little planet -->
+        <ellipse cx="960" cy="1820" rx="1500" ry="920" fill="#1f8a7a" />
+        <ellipse cx="900" cy="1830" rx="1440" ry="900" fill="#27a58f" />
+        <g fill="#1f8a7a">
+          <ellipse cx="1180" cy="960" rx="70" ry="22" />
+          <ellipse cx="1320" cy="1010" rx="44" ry="14" />
+          <ellipse cx="260" cy="990" rx="56" ry="17" />
+        </g>
+      </g>
+
+      <!-- Pip, the main character. Origin = between the feet. -->
+      <g transform="translate(520 912)">
+        <ellipse id="st-pip-shadow" cx="0" cy="2" rx="74" ry="13" fill="#17695d" />
+        <g id="st-pip-hop">
+          <g id="st-pip-squash">
+            <rect x="-34" y="-40" width="18" height="40" rx="9" fill="#c9452e" />
+            <rect x="16" y="-40" width="18" height="40" rx="9" fill="#c9452e" />
+            <g id="st-pip-breath">
+              <path
+                id="st-pip-armL"
+                transform="rotate(0 -70 -112)"
+                d="M-70 -112 Q -96 -92 -100 -62"
+                stroke="#d9543a"
+                stroke-width="16"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <ellipse cx="0" cy="-122" rx="82" ry="96" fill="#e35f45" />
+              <ellipse cx="-9" cy="-128" rx="72" ry="88" fill="#ff7a59" />
+              <ellipse cx="-4" cy="-92" rx="48" ry="50" fill="#ffae8c" />
+              <path
+                id="st-pip-armR"
+                transform="rotate(0 70 -112)"
+                d="M70 -112 Q 96 -92 100 -62"
+                stroke="#d9543a"
+                stroke-width="16"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <g id="st-pip-sprout" transform="rotate(-4 0 -216)">
+                <path d="M0 -216 Q -4 -238 8 -254" stroke="#2f9e5b" stroke-width="7" stroke-linecap="round" fill="none" />
+                <ellipse cx="22" cy="-262" rx="20" ry="10" transform="rotate(-25 22 -262)" fill="#4cc27a" />
+                <ellipse cx="-8" cy="-258" rx="14" ry="7" transform="rotate(30 -8 -258)" fill="#3bb06a" />
+              </g>
+              <g id="st-pip-face-scale" transform="translate(0 -140) scale(1) translate(0 140)">
+              <g id="st-pip-face">
+                <ellipse cx="-28" cy="-148" rx="21" ry="25" fill="#ffffff" />
+                <ellipse cx="28" cy="-148" rx="21" ry="25" fill="#ffffff" />
+                <g id="st-pip-pupils">
+                  <circle cx="-26" cy="-145" r="11" fill="#1d1640" />
+                  <circle cx="30" cy="-145" r="11" fill="#1d1640" />
+                  <circle cx="-22" cy="-150" r="3.5" fill="#ffffff" />
+                  <circle cx="34" cy="-150" r="3.5" fill="#ffffff" />
+                </g>
+                <ellipse id="st-pip-lidL" cx="-28" cy="-148" rx="23" ry="27" fill="#ff7a59" />
+                <ellipse id="st-pip-lidR" cx="28" cy="-148" rx="23" ry="27" fill="#ff7a59" />
+                <path
+                  id="st-pip-smile"
+                  d="M-14 -108 Q 0 -96 14 -108"
+                  stroke="#1d1640"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+                <ellipse id="st-pip-o" cx="0" cy="-104" rx="10" ry="13" fill="#1d1640" />
+              </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      // ---- Seeded random, so every render is identical ----
+      let seed = 20261204;
+      const rand = () => {
+        seed |= 0;
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+
+      // ---- Background stars ----
+      const NS = "http://www.w3.org/2000/svg";
+      const starLayer = document.querySelector("#st-stars");
+      const stars = [];
+      for (let i = 0; i < 120; i++) {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", (rand() * 2000 - 40).toFixed(1));
+        c.setAttribute("cy", (rand() * 820 - 60).toFixed(1));
+        c.setAttribute("r", (1.2 + rand() * 2.8).toFixed(2));
+        c.setAttribute("fill", rand() > 0.85 ? "#ffe3a8" : "#ffffff");
+        c.setAttribute("opacity", (0.45 + rand() * 0.55).toFixed(2));
+        starLayer.appendChild(c);
+        stars.push(c);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const END = 10;
+
+      // Twinkle (finite repeats, never repeat:-1)
+      stars.forEach((s, i) => {
+        if (i % 3 !== 0) return;
+        const d = 0.6 + rand() * 1.2;
+        const off = rand() * 1.5;
+        tl.fromTo(
+          s,
+          { opacity: 0.25 },
+          { opacity: 1, duration: d, ease: "sine.inOut", yoyo: true, repeat: Math.floor((END - off) / d) - 1 },
+          off,
+        );
+      });
+
+      // ---- Camera: slow push in, tilts up when Pip looks up ----
+      tl.fromTo("#st-cam", { scale: 1, y: -20, transformOrigin: "50% 60%" }, { scale: 1.06, duration: END, ease: "none" }, 0);
+      tl.to("#st-cam", { y: 25, duration: 1.6, ease: "sine.inOut" }, 1.2);
+
+      // ---- Initial states ----
+            tl.set("#st-giant-halo", { opacity: 0 }, 0);
+            tl.set("#st-oursun-label", { opacity: 0, y: 12 }, 0);
+      tl.set(["#st-pip-lidL", "#st-pip-lidR"], { scaleY: 0, transformOrigin: "50% 0%" }, 0);
+      tl.set("#st-pip-o", { scale: 0, transformOrigin: "50% 50%" }, 0);
+
+      // ---- Pip idle breathing (whole film, finite) ----
+      tl.fromTo(
+        "#st-pip-breath",
+        { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" },
+        { scaleY: 1.025, scaleX: 0.99, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 8 },
+        0,
+      );
+      // Sprout sways, a little behind the body (follow-through)
+      tl.fromTo(
+        "#st-pip-sprout",
+        { attr: { transform: "rotate(-4 0 -216)" } },
+        { attr: { transform: "rotate(5 0 -216)" }, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 6 },
+        0.2,
+      );
+
+      const blink = (t) => {
+        tl.to(["#st-pip-lidL", "#st-pip-lidR"], { scaleY: 1, duration: 0.07, ease: "power2.in" }, t);
+        tl.to(["#st-pip-lidL", "#st-pip-lidR"], { scaleY: 0, duration: 0.1, ease: "power2.out" }, t + 0.09);
+      };
+      blink(0.6);
+
+      // ---- "Look up on a clear night." (voice 1.0–2.35) ----
+      // anticipation squash, then lean back and look up-right
+      tl.to("#st-pip-squash", { scaleY: 0.94, scaleX: 1.04, transformOrigin: "50% 100%", duration: 0.18, ease: "power2.out" }, 1.1);
+      tl.to("#st-pip-squash", { scaleY: 1, scaleX: 1, rotation: -6, duration: 0.5, ease: "back.out(2)" }, 1.28);
+      tl.to("#st-pip-face", { y: -10, x: 4, duration: 0.45, ease: "power2.out" }, 1.25);
+      tl.to("#st-pip-pupils", { y: -9, x: 6, duration: 0.35, ease: "power2.out" }, 1.3);
+
+      // ---- "Every star you see is a sun." (voice 2.7–4.45) ----
+      tl.fromTo("#st-giant", { attr: { transform: "scale(0.012)" } }, { attr: { transform: "scale(0.022)" }, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 2.7);
+      tl.to("#st-giant", { attr: { transform: "scale(0.22)" }, duration: 0.85, ease: "back.out(1.6)" }, 3.3);
+      tl.to("#st-giant-halo", { opacity: 1, duration: 0.8, ease: "power1.out" }, 3.3);
+      blink(3.75);
+
+      // ---- "And some of them make ours look tiny." (voice 4.83–7.0) ----
+      tl.to("#st-oursun", { attr: { transform: "scale(1)" }, duration: 0.4, ease: "back.out(2.5)" }, 5.0);
+      tl.to("#st-oursun-label", { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 5.2);
+      tl.to("#st-pip-pupils", { x: -6, y: -10, duration: 0.25, ease: "power2.inOut" }, 5.1);
+      tl.to("#st-pip-pupils", { x: 8, y: -11, duration: 0.3, ease: "power2.inOut" }, 5.65);
+      tl.to("#st-giant", { attr: { transform: "scale(1)" }, duration: 1.0, ease: "expo.inOut" }, 5.6);
+      // Our Sun is shoved a little by the reveal: "tiny"
+      tl.to("#st-oursun", { attr: { transform: "scale(0.82)" }, duration: 0.15, ease: "power2.out" }, 6.5);
+      tl.to("#st-oursun", { attr: { transform: "scale(1)" }, duration: 0.5, ease: "elastic.out(1, 0.4)" }, 6.65);
+
+      // ---- Pip's reaction: a take, then awe ----
+      tl.to("#st-pip-squash", { scaleY: 0.9, scaleX: 1.07, duration: 0.14, ease: "power2.out" }, 6.7);
+      tl.to("#st-pip-hop", { y: -46, duration: 0.24, ease: "power2.out" }, 6.84);
+      tl.to("#st-pip-squash", { scaleY: 1.06, scaleX: 0.96, duration: 0.14, ease: "power1.out" }, 6.84);
+      tl.to("#st-pip-shadow", { scaleX: 0.75, opacity: 0.6, transformOrigin: "50% 50%", duration: 0.24 }, 6.84);
+      tl.to("#st-pip-hop", { y: 0, duration: 0.22, ease: "power2.in" }, 7.08);
+      tl.to("#st-pip-shadow", { scaleX: 1, opacity: 1, duration: 0.22 }, 7.08);
+      tl.to("#st-pip-squash", { scaleY: 0.93, scaleX: 1.05, duration: 0.1, ease: "power2.out" }, 7.3);
+      tl.to("#st-pip-squash", { scaleY: 1, scaleX: 1, duration: 0.45, ease: "back.out(3)" }, 7.4);
+      // smile -> "o", eyes wide
+      tl.to("#st-pip-smile", { opacity: 0, duration: 0.08 }, 6.86);
+      tl.to("#st-pip-o", { scale: 1, duration: 0.25, ease: "back.out(3)" }, 6.86);
+      tl.to("#st-pip-face-scale", { attr: { transform: "translate(0 -140) scale(1.06) translate(0 140)" }, duration: 0.3, ease: "back.out(2)" }, 6.9);
+      // point at the giant: right arm leads, left arm follows later and less
+      tl.to("#st-pip-armR", { attr: { transform: "rotate(-125 70 -112)" }, duration: 0.45, ease: "back.out(1.8)" }, 7.5);
+      tl.to("#st-pip-armL", { attr: { transform: "rotate(25 -70 -112)" }, duration: 0.5, ease: "power2.out" }, 7.62);
+      blink(8.4);
+      // a slow, quiet hold to land the idea
+      tl.to("#st-giant", { attr: { transform: "scale(1.025)" }, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 7.0);
+      tl.to("#st-pip-o", { scaleY: 0.8, duration: 0.6, ease: "sine.inOut" }, 9.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["stars"] = tl;
+    })();
+  </script>
+</template>

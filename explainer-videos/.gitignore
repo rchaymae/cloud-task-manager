@@ -1,0 +1,9 @@
+# HyperFrames working files (snapshots, check reports, caches)
+.hyperframes/
+.media/
+node_modules/
+# Rendered videos are big; keep them out of git (download them instead)
+renders/
+*.mp4
+!assets/**/*.mp4
+!test-video.mp4
