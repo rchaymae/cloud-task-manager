@@ -1,0 +1,106 @@
+{
+  "title": "Pip Says Goodnight",
+  "voice": "af_heart",
+  "speed": 0.82,
+  "targetSeconds": 480,
+  "scenes": [
+    { "id": "s1", "name": "The little planet", "lines": [
+      ["l1", "Far away, past the clouds and past the wind, there is a very small planet."],
+      ["l2", "It is so small that you could walk all the way around it before your soup gets cold."],
+      ["l3", "And on this little planet lives a little someone called Pip."],
+      ["l4", "Pip is round, and orange, and soft, with a tiny green leaf on top."],
+      ["l5", "Tonight, the sky is turning purple. The day is almost finished."],
+      ["l6", "It is time for bed."]
+    ]},
+    { "id": "s2", "name": "Pip can't sleep", "lines": [
+      ["l1", "Pip climbs into a bed made of a big, soft leaf."],
+      ["l2", "Pip pulls up the blanket, and closes their eyes..."],
+      ["l3", "and opens them again."],
+      ["l4", "\"I'm not sleepy,\" says Pip. \"Not even a little bit.\""],
+      ["l5", "Just then, a tiny light floats in through the window. It is Lumi, the firefly."],
+      ["l6", "Lumi's light glows a warm, gentle yellow."],
+      ["l7", "\"Can't sleep?\" whispers Lumi. \"Then let's go for a slow walk, and say goodnight to everyone.\""],
+      ["l8", "\"When everyone is asleep, you'll be sleepy too.\""]
+    ]},
+    { "id": "s3", "name": "The flowers", "lines": [
+      ["l1", "So Pip puts on their soft slippers, and they step outside."],
+      ["l2", "The grass is cool. The air smells like rain and honey."],
+      ["l3", "First, they come to the flower garden. The flowers are still open, swaying a little in the breeze."],
+      ["l4", "\"Goodnight, flowers,\" says Pip softly."],
+      ["l5", "And one by one, the flowers fold their petals, like little hands closing."],
+      ["l6", "The blue one..."],
+      ["l7", "the pink one..."],
+      ["l8", "and the yellow one, last of all."],
+      ["l9", "Shhh. The flowers are asleep."]
+    ]},
+    { "id": "s4", "name": "The sea", "lines": [
+      ["l1", "Pip and Lumi walk down the little hill, step, by step, by step, until they reach the sea."],
+      ["l2", "The waves are rolling in, and rolling out."],
+      ["l3", "In... and out.", 2],
+      ["l4", "In... and out.", 2],
+      ["l5", "Just like breathing."],
+      ["l6", "Let's breathe like the sea."],
+      ["l7", "Breathe in, slowly...", 3],
+      ["l8", "and breathe out.", 3],
+      ["l9", "Breathe in...", 3],
+      ["l10", "and out.", 3],
+      ["l11", "\"Goodnight, sea,\" says Pip. And the waves grow smaller, and smaller, until the sea is as smooth as a blanket."],
+      ["l12", "The sea is asleep."]
+    ]},
+    { "id": "s5", "name": "The old tree", "lines": [
+      ["l1", "Next, they come to the big old tree that stands on top of the planet."],
+      ["l2", "The tree is very, very old, and very, very kind. In its branches, three little birds are still chirping."],
+      ["l3", "\"Goodnight, tree,\" says Pip. \"Goodnight, little birds.\""],
+      ["l4", "The tree gives a long, slow yawn, and its leaves go still."],
+      ["l5", "The birds tuck their heads under their wings."],
+      ["l6", "One..."],
+      ["l7", "two..."],
+      ["l8", "three."],
+      ["l9", "The tree and the birds are asleep."]
+    ]},
+    { "id": "s6", "name": "The clouds", "lines": [
+      ["l1", "Above them, the clouds are drifting across the sky, big and white and fluffy, like sheep."],
+      ["l2", "Let's count them."],
+      ["l3", "One cloud..."],
+      ["l4", "two clouds..."],
+      ["l5", "three clouds..."],
+      ["l6", "four..."],
+      ["l7", "five..."],
+      ["l8", "\"Goodnight, clouds,\" whispers Pip. And the clouds drift down, slowly, slowly, and settle on the hills like soft pillows."],
+      ["l9", "The clouds are asleep."]
+    ]},
+    { "id": "s7", "name": "The stars and the Moon", "lines": [
+      ["l1", "Now Pip looks up. The sky is full of stars, twinkling and twinkling."],
+      ["l2", "And there is the Moon, round and silver, smiling down."],
+      ["l3", "\"Moon,\" says Pip, with a big yawn, \"are you going to sleep too?\""],
+      ["l4", "\"Not yet, little one,\" says the Moon. \"I stay awake all night, to watch over everyone who sleeps.\""],
+      ["l5", "\"You can close your eyes. I'll be right here.\""],
+      ["l6", "\"Goodnight, stars,\" says Pip."],
+      ["l7", "And the stars twinkle slower, and slower, softly, softly, as if they are humming a lullaby."]
+    ]},
+    { "id": "s8", "name": "The way home", "lines": [
+      ["l1", "Pip's feet feel heavy now. Pip's eyes feel heavy too."],
+      ["l2", "Slowly, slowly, Pip and Lumi walk back home..."],
+      ["l3", "past the sleeping clouds..."],
+      ["l4", "past the sleeping tree..."],
+      ["l5", "past the sleeping sea..."],
+      ["l6", "past the sleeping flowers."],
+      ["l7", "Pip climbs into the soft leaf bed, and pulls the blanket all the way up."],
+      ["l8", "\"Lumi,\" Pip whispers, \"everyone is asleep.\""],
+      ["l9", "\"Almost everyone,\" says Lumi, and smiles."],
+      ["l10", "And Lumi's light grows dimmer, and dimmer, like a tiny candle."]
+    ]},
+    { "id": "s9", "name": "Sleep", "lines": [
+      ["l1", "\"Goodnight, Lumi,\" says Pip."],
+      ["l2", "\"Goodnight, Pip.\""],
+      ["l3", "Pip's breathing is slow, and soft."],
+      ["l4", "In... and out.", 3],
+      ["l5", "In... and out.", 3],
+      ["l6", "The whole little planet is asleep."],
+      ["l7", "And now... it's your turn."],
+      ["l8", "Close your eyes..."],
+      ["l9", "Goodnight..."],
+      ["l10", "sleep tight."]
+    ]}
+  ]
+}

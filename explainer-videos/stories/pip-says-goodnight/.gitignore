@@ -1,0 +1,6 @@
+.hyperframes/
+.media/
+.tmp/
+.tmp-music/
+renders/
+*.mp4
